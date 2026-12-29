@@ -49,8 +49,11 @@ $(GUI_BIN): src/qm_core.c src/main_gui.c include/qm_core.h $(APP_RES) | $(BUILD_
 	@test -n "$(GTK_LIBS)" || (echo "Error: gtk+-3.0 not found via $(PKG_CONFIG)" && exit 1)
 	$(CC) $(CFLAGS) $(GTK_CFLAGS) src/qm_core.c src/main_gui.c $(APP_RES) -o $@ $(GTK_LIBS) $(GUI_LDFLAGS)
 
-test: $(TEST_BIN)
+test: $(TEST_BIN) $(CLI_BIN)
 	./$(TEST_BIN)
+	@printf '4\n4,8,10,11,12,15\ny\n9,14\n' | ./$(CLI_BIN) | grep -q "BC'D'"
+	@if printf '' | ./$(CLI_BIN) >/dev/null 2>&1; then echo "ERROR: expected non-zero on EOF" >&2; exit 1; fi
+	@echo "CLI smoke tests passed."
 
 $(TEST_BIN): src/qm_core.c tests/test_qm.c include/qm_core.h | $(BUILD_DIR)
 	$(CC) $(CFLAGS) src/qm_core.c tests/test_qm.c -o $@

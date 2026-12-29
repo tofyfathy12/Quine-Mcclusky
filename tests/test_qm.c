@@ -128,6 +128,27 @@ static void test_parser_and_errors(void) {
     qm_string_list_free(&out);
 }
 
+static void test_too_many_prime_implicants(void) {
+    /* 65 even-parity 8-bit minterms: pairwise Hamming distance >= 2, so 65 isolated PIs. */
+    uint64_t m[65];
+    size_t count = 0;
+    for (uint64_t x = 0; x < 256 && count < 65; x++) {
+        uint64_t t = x;
+        int ones = 0;
+        while (t != 0) {
+            t &= (t - 1);
+            ones++;
+        }
+        if ((ones % 2) == 0) {
+            m[count++] = x;
+        }
+    }
+    assert(count == 65);
+    QmStringList out = {NULL, 0};
+    assert(qm_solve(8, m, count, NULL, 0, &out) == QM_ERR_TOO_MANY_PI);
+    qm_string_list_free(&out);
+}
+
 int main(void) {
     test_standard_4var();
     test_dontcares_4var();
@@ -135,6 +156,7 @@ int main(void) {
     test_duplicates_and_cyclic_tie();
     test_64_variables_sparse();
     test_parser_and_errors();
+    test_too_many_prime_implicants();
     printf("All qm_core unit tests passed.\n");
     return 0;
 }
