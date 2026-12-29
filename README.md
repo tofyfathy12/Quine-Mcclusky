@@ -22,7 +22,7 @@
 ## Demo
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="Quine-McCluskey GTK 3 desktop interface" width="680" />
+  <img src="assets/demo.gif" alt="Quine-McCluskey GTK 3 desktop demo showing minimization before and after adding don't-cares" width="680" />
 </p>
 
 ```text
